@@ -1,0 +1,20 @@
+{
+  "version": "orders-v1",
+  "id": "orders",
+  "description": "电商订单、成交金额、商品销量与订单数量",
+  "grain": "一行一笔订单",
+  "default_time_dimension": "order_date",
+  "metrics": {
+    "gmv": {"label": "GMV", "aliases": ["销售额", "成交额", "销售总额", "订单金额"], "definition": "订单金额之和", "unit": "元"},
+    "aov": {"label": "平均订单金额", "aliases": ["AOV", "客单价"], "definition": "订单金额之和除以订单数", "unit": "元/单"},
+    "units_sold": {"label": "销量", "aliases": ["销售量", "件数"], "definition": "商品购买数量之和", "unit": "件"},
+    "order_count": {"label": "订单数", "aliases": ["订单数量", "订单量"], "definition": "订单行数", "unit": "单"}
+  },
+  "dimensions": {
+    "region": {"label": "大区", "aliases": ["地区", "区域"], "type": "enum", "operators": ["eq"], "values": ["华东", "华南", "华北", "华中", "西南"]},
+    "category": {"label": "品类", "aliases": ["商品类别", "分类"], "type": "enum", "operators": ["eq"], "values": ["手机数码", "家用电器", "鞋靴", "服饰", "食品饮料", "休闲零食"]},
+    "product": {"label": "商品", "aliases": ["产品", "商品名称"], "type": "string", "operators": []},
+    "member_level": {"label": "会员等级", "aliases": ["会员级别"], "type": "enum", "operators": ["eq"], "values": ["黄金", "白银", "铂金", "青铜"]},
+    "order_date": {"label": "下单日期", "aliases": ["时间", "日期"], "type": "date", "operators": ["eq", "gte", "lt"]}
+  }
+}

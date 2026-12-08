@@ -1,0 +1,69 @@
+/**
+ * 全局样式入口
+ * 加载 Tailwind 层并定义工作台的基础样式
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #202736;
+    overflow: hidden;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+button,
+textarea {
+    font: inherit;
+}
+
+::selection {
+    background: #dce2fc;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #4858cc;
+    outline-offset: 2px;
+}
+
+.workspace-column {
+    width: min(100%, 900px);
+    padding-inline: clamp(16px, 4vw, 36px);
+    margin-inline: auto;
+}
+
+.composer {
+    padding-bottom: max(clamp(12px, 2.2vh, 24px), env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
